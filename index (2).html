@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081526">
+<title>NIFFZZZ — Cyber Dashboard</title>
+<style>
+:root{--bg:#081526;--card:#10243b;--card2:#16314f;--text:#f1f6ff;--muted:#9db2ca;--blue:#168bff;--cyan:#54e5f2;--border:#25435f}
+body.light{--bg:#f4f7fb;--card:#fff;--card2:#e9f1fa;--text:#172b42;--muted:#647990;--blue:#0879e8;--cyan:#087f9a;--border:#d6e1ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.25s}
+header{height:72px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:800;color:var(--cyan)}.header-actions{display:flex;gap:12px}
+button{border:0;cursor:pointer;font-size:15px;border-radius:12px;padding:12px 16px}
+.icon-btn{background:var(--card2);color:var(--text)}
+main{max-width:950px;margin:auto;padding:22px 17px 100px}.welcome{margin-bottom:22px}.welcome h2{margin-bottom:7px}.muted{color:var(--muted)}
+.hero{padding:24px;border-radius:22px;background:linear-gradient(125deg,#123b68,#0879c9,#168bff);margin-bottom:20px;color:white}
+.hero small{opacity:.85}.hero h1{font-size:38px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:19px}
+.stat-number{font-size:27px;font-weight:bold;margin:10px 0}.section-title{font-size:19px;margin:25px 0 14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;color:var(--text);text-align:left;font-weight:bold}
+.action span{display:block;color:var(--muted);font-size:13px;margin-top:7px;font-weight:normal}
+input{width:100%;padding:14px;margin:7px 0 12px;background:var(--card2);border:1px solid var(--border);color:var(--text);border-radius:12px;font-size:15px}
+.primary{background:var(--blue);color:white;font-weight:bold}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.item-name{font-weight:bold}.delete{background:#853044;color:white;padding:8px 11px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--border);padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);font-size:12px;padding:7px}nav button.active{color:var(--cyan)}nav span{display:block;font-size:20px;margin-bottom:4px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .card:last-child{grid-column:span 2}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="logo">NIFFZZZ.</div><div class="header-actions">
+<button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Ganti tema">☀️</button>
+<button class="icon-btn" onclick="alert('Selamat datang di NIFFZZZ!')" aria-label="Menu">☰</button></div></header>
+<main id="home">
+<div class="welcome"><h2>Dashboard</h2><div class="muted">Selamat datang di NIFFZZZ Cyber Dashboard</div></div>
+<section class="hero"><small>NIFFZZZ CONTROL CENTER</small><h1>Welcome Back!</h1><div>Kelola inventaris dengan mudah.</div></section>
+<h3 class="section-title">Ringkasan</h3>
+<section class="stats">
+<div class="card"><div class="muted">Total data</div><div class="stat-number" id="total">0</div><small class="muted">Semua inventaris</small></div>
+<div class="card"><div class="muted">Kategori</div><div class="stat-number" id="categories">0</div><small class="muted">Kategori digunakan</small></div>
+<div class="card"><div class="muted">Status</div><div class="stat-number" style="color:var(--cyan)">Aktif</div><small class="muted">Dashboard berjalan</small></div>
+</section>
+<h3 class="section-title">Menu utama</h3>
+<section class="actions">
+<button class="action" onclick="document.getElementById('itemName').focus()">＋ Tambah data<span>Masukkan inventaris baru</span></button>
+<button class="action" onclick="document.getElementById('inventory').scrollIntoView({behavior:'smooth'})">▤ Lihat inventaris<span>Kelola semua data</span></button>
+</section>
+<section id="inventory"><h3 class="section-title">Inventaris saya</h3>
+<div class="card"><label for="itemName">Nama data</label><input id="itemName" placeholder="Contoh: Produk pertama">
+<label for="itemCategory">Kategori</label><input id="itemCategory" placeholder="Contoh: Elektronik">
+<button class="primary" style="width:100%" onclick="addItem()">+ Simpan data</button></div>
+<div id="itemList"></div></section>
+<footer>NIFFZZZ © 2026 · Ocean Cyber Dashboard</footer></main>
+<nav>
+<button class="active" onclick="goHome(this)"><span>⌂</span>Beranda</button>
+<button onclick="goInventory(this)"><span>▤</span>Stok</button>
+<button onclick="goInventory(this)"><span>＋</span>Tambah</button>
+<button onclick="goInventory(this)"><span>▣</span>Data</button>
+<button onclick="alert('Profil NIFFZZZ')"><span>♙</span>Akun</button>
+</nav>
+<script>
+let items=[];
+try{items=JSON.parse(localStorage.getItem('niffzzz_items')||'[]')}catch(e){items=[]}
+function persist(){try{localStorage.setItem('niffzzz_items',JSON.stringify(items))}catch(e){}render()}
+function addItem(){const name=document.getElementById('itemName').value.trim(),category=document.getElementById('itemCategory').value.trim();if(!name||!category){alert('Lengkapi nama dan kategori data!');return}items.push({name,category});document.getElementById('itemName').value='';document.getElementById('itemCategory').value='';persist()}
+function removeItem(index){if(confirm('Hapus data ini?')){items.splice(index,1);persist()}}
+function render(){document.getElementById('total').textContent=items.length;document.getElementById('categories').textContent=new Set(items.map(x=>x.category)).size;const list=document.getElementById('itemList');list.innerHTML='';if(!items.length){list.innerHTML='<p class="muted">Belum ada data inventaris.</p>';return}items.forEach((item,i)=>{const row=document.createElement('div');row.className='card item';const info=document.createElement('div');const name=document.createElement('div');name.className='item-name';name.textContent=item.name;const cat=document.createElement('small');cat.className='muted';cat.textContent=item.category;info.append(name,cat);const del=document.createElement('button');del.className='delete';del.textContent='Hapus';del.onclick=()=>removeItem(i);row.append(info,del);list.append(row)})}
+function toggleTheme(){document.body.classList.toggle('light');const light=document.body.classList.contains('light');document.getElementById('themeBtn').textContent=light?'🌙':'☀️';try{localStorage.setItem('niffzzz_theme',light?'light':'dark')}catch(e){}}
+function goHome(btn){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function goInventory(btn){document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById('inventory').scrollIntoView({behavior:'smooth'})}
+try{if(localStorage.getItem('niffzzz_theme')==='light'){document.body.classList.add('light');document.getElementById('themeBtn').textContent='🌙'}}catch(e){}
+render();
+</script>
+</body>
+</html>
